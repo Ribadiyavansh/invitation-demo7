@@ -4,7 +4,7 @@ A pastel watercolour wedding invitation website, mobile-first.
 
 - Pull the tassel and two sheer voile curtains part to show a watercolour garden with a fountain.
 - The couple's names bloom in like wet ink, sized to fit the screen.
-- Scroll down to walk through the garden: bench (welcome), wisteria (Mehendi), peonies (Sangeet), lavender (Wedding), hydrangeas (Reception), then back at the fountain to toss a coin and make a wish.
+- Scroll down to walk through the garden: bench (welcome), our families (parents, grandparents, and who to call), wisteria (Mehendi), peonies (Sangeet), lavender (Wedding), hydrangeas (Reception), then back at the fountain to toss a coin and make a wish.
 - Gujarati, Hindi and English (`?lang=gu`, `?lang=hi`, `?lang=en`).
 
 Demo couple: Ishita & Kabir, Ahmedabad, 20–21 February 2027.

@@ -57,7 +57,8 @@ html:not(.opened) .walk{overflow:hidden}
 .sky{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 9% + 8px);text-align:center;padding:0 14%;pointer-events:none}
 .sky{z-index:2}
 .sky::before{content:"";position:absolute;left:50%;top:50%;width:125%;height:135%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(250,246,238,.97),rgba(250,246,238,.9) 58%,rgba(250,246,238,0));z-index:-1}
-.sky .kicker,.sky .when,.sky .local{text-shadow:0 0 10px rgba(250,246,238,.95),0 0 3px rgba(250,246,238,1)}
+.sky::before{display:none}
+.sky .plate{position:absolute;left:6%;top:-18px;width:88%;height:calc(100% + 34px);inset:auto;left:6%;top:-18px;z-index:-1}
 .kicker{font-family:var(--head);font-size:12.5px;letter-spacing:.28em;text-transform:uppercase;color:#5E5896;margin-top:4px}
 html[lang=gu] .kicker,html[lang=hi] .kicker{letter-spacing:0;font-size:16px}
 .names{font-family:var(--script);font-weight:400;color:var(--ink);line-height:.9;margin:8px 0 4px}
@@ -75,19 +76,20 @@ html[lang=gu] .when,html[lang=hi] .when{letter-spacing:0;font-size:16px}
   70%{filter:blur(0)}
   100%{opacity:1;filter:blur(0);-webkit-mask-size:340% 340%;mask-size:340% 340%}}
 
-.markers{position:absolute;left:calc(10% + 8px);bottom:calc(env(safe-area-inset-bottom) + 70px);display:flex;gap:6px;align-items:flex-end}
+.markers{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 128px);display:flex;gap:10px;justify-content:center;align-items:flex-end;z-index:2}
 .marker{display:flex;flex-direction:column;align-items:center;transform-origin:50% 100%;transform:rotate(var(--r,0deg));transition:transform .4s var(--ease)}
-.marker .tag{min-width:38px;padding:5px 7px 4px;background:var(--paper);border-radius:9px 11px 8px 10px;box-shadow:0 1px 0 rgba(62,58,79,.18),inset 0 0 0 1px rgba(125,118,184,.35);font-size:14px;line-height:1.1;text-align:center}
+.marker .tag{min-width:70px;padding:8px 12px 7px;background:var(--paper);border-radius:11px 14px 10px 13px;box-shadow:0 2px 6px rgba(62,58,79,.16),inset 0 0 0 1px rgba(125,118,184,.45);font-size:16px;line-height:1.1;text-align:center;color:var(--ink)}
+.marker[lang=gu] .tag{font-family:"Baloo Bhai 2",sans-serif}.marker[lang=hi] .tag{font-family:"Baloo 2",sans-serif}.marker[lang=en] .tag{font-family:"Jost",sans-serif}
 .marker .tag span{display:block}
-.marker .stake{width:4px;height:22px;background:linear-gradient(90deg,#B9A98F,#9C8D73);border-radius:0 0 2px 2px}
+.marker .stake{width:4px;height:16px;background:linear-gradient(90deg,#B9A98F,#9C8D73);border-radius:0 0 2px 2px}
 .marker[aria-pressed=true]{--r:0deg !important}
 .marker[aria-pressed=true] .tag{background:var(--blush);box-shadow:0 1px 0 rgba(62,58,79,.25),inset 0 0 0 1px var(--rose)}
-.stroll{position:absolute;right:calc(10% + 8px);bottom:calc(env(safe-area-inset-bottom) + 80px);font-family:var(--head);font-size:13px;letter-spacing:.16em;text-transform:uppercase;background:rgba(250,246,238,.86);padding:8px 12px 7px;border-radius:14px 18px 15px 17px}
+.stroll{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 76px);white-space:nowrap;font-family:var(--head);font-size:13px;letter-spacing:.16em;text-transform:uppercase;background:rgba(250,246,238,.86);padding:8px 12px 7px;border-radius:14px 18px 15px 17px}
 html[lang=gu] .stroll,html[lang=hi] .stroll{letter-spacing:0;font-size:15px}
 .stroll i{font-style:normal;display:inline-block;animation:nudge 1.8s ease-in-out infinite}
 @keyframes nudge{50%{transform:translateY(4px)}}
-.late{opacity:0;transform:translateY(8px);transition:opacity .9s ease,transform .9s var(--ease)}
-.opened .late{opacity:1;transform:none;transition-delay:2.6s}
+.late{opacity:0;transition:opacity .9s ease}
+.opened .late{opacity:1;transition-delay:2.6s}
 
 .butterfly{position:absolute;left:0;top:0;width:30px;height:24px;pointer-events:none;opacity:0;z-index:3}
 .butterfly .w{transform-origin:15px 12px;animation:flap .22s ease-in-out infinite alternate}
@@ -131,11 +133,11 @@ html[lang=gu] .tap,html[lang=hi] .tap{letter-spacing:0;font-size:15px}
 .wash{position:absolute;inset:-8px -10px;width:calc(100% + 20px);height:calc(100% + 16px);pointer-events:none;overflow:visible}
 
 /* ---------- event stops ---------- */
-.inner{display:flex;flex-direction:column;align-items:center;padding:72px 26px 60px;text-align:center}
+.inner{display:flex;flex-direction:column;align-items:center;padding:46px 24px 34px;text-align:center}
 .last .inner{padding-bottom:calc(env(safe-area-inset-bottom) + 130px)}
 .spot{font-family:var(--head);font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--wis)}
 html[lang=gu] .spot,html[lang=hi] .spot{letter-spacing:0;font-size:15px}
-.vig{width:min(74vw,44vh,330px);aspect-ratio:1;mix-blend-mode:multiply;margin:6px 0 0;display:block;-webkit-mask:radial-gradient(closest-side,#000 62%,transparent 100%);mask:radial-gradient(closest-side,#000 62%,transparent 100%)}
+.vig{width:min(64vw,34vh,280px);aspect-ratio:1;mix-blend-mode:multiply;margin:-22px 0 -26px;display:block;-webkit-mask:radial-gradient(closest-side,#000 62%,transparent 100%);mask:radial-gradient(closest-side,#000 62%,transparent 100%)}
 .card{position:relative;margin-top:-6px;padding:22px 20px 20px;width:min(100%,360px);isolation:isolate}
 .card .wash{z-index:-1}
 .ev{font-family:var(--head);font-size:30px;font-weight:400;line-height:1.1}
@@ -151,11 +153,13 @@ html[lang=gu] .map,html[lang=hi] .map{letter-spacing:0;font-size:15px}
 .map svg.u{position:absolute;left:-6px;right:-6px;bottom:0;width:calc(100% + 12px);height:9px}
 .map .pin{width:12px;height:15px}
 .welcome .line{font-size:17px}
-/* each part rises in as it scrolls into view */
-.rv{opacity:0;transform:translateY(34px);transition:opacity 1s ease var(--rd,0s),transform 1.2s var(--ease) var(--rd,0s),filter 1.2s ease var(--rd,0s)}
-.vig.rv{transform:translateY(40px) scale(.92);filter:blur(5px)}
-.card.rv,.senders.rv{transform:translateY(34px) scale(.97)}
-.rv.in{opacity:1;transform:none;filter:none}
+/* each part lifts into place as it enters the screen; nothing is ever hidden while you read */
+@supports (animation-timeline: view()) {
+  .rv{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+  .vig.rv{animation-name:rise-vig}
+}
+@keyframes rise{from{opacity:.25;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes rise-vig{from{opacity:.25;transform:translateY(22px) scale(.95)}to{opacity:1;transform:none}}
 
 /* ---------- last stop: the wish ---------- */
 .well{position:relative;width:min(76vw,40vh,320px);aspect-ratio:1;margin:12px 0 4px;cursor:pointer;
@@ -193,11 +197,50 @@ html[lang=gu] .path .here,html[lang=hi] .path .here{letter-spacing:0;font-size:1
 
 /* ---------- states ---------- */
 .og *, .og *::before, .og *::after{transition:none !important;animation-duration:0s !important;animation-delay:0s !important}
-html:not(.js) .curtain,html:not(.js) .path,html:not(.js) .markers,html:not(.js) .stroll{display:none}
-html:not(.js) .bloom,html:not(.js) .rv{opacity:1;transform:none;filter:none}
+html:not(.js) .curtain,html:not(.js) .path,html:not(.js) .markers,html:not(.js) .stroll,html:not(.js) .langbar{display:none}
+
+/* ---------- families and contacts ---------- */
+.fam{position:relative;width:min(100%,360px);padding:22px 18px 20px;margin-top:10px;isolation:isolate}
+.fam .wash{z-index:-1}
+.fam .who{font-family:var(--script);font-size:40px;line-height:1.1;color:var(--ink)}
+.fam .rel{display:block;font-family:var(--head);font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;color:#5E5896;margin-top:6px}
+html[lang=gu] .fam .rel,html[lang=hi] .fam .rel{letter-spacing:0;font-size:15px}
+.fam .nm2{display:block;font-size:16px;line-height:1.45}
+.fam .gp{margin-top:4px}
+.fam .gp .nm2{font-size:15px;opacity:.9}
+.amp2{font-family:var(--script);font-size:30px;color:var(--rose);margin:4px 0 0}
+.contact{position:relative;width:min(100%,360px);margin-top:18px;padding:20px 16px 18px;isolation:isolate}
+.contact .wash{z-index:-1}
+.contact h3{font-family:var(--head);font-weight:400;font-size:20px;margin-bottom:10px}
+html[lang=gu] .contact h3,html[lang=hi] .contact h3{font-weight:500}
+.person{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;padding:10px 4px;border-top:1px dashed rgba(125,118,184,.35)}
+.person:first-of-type{border-top:0}
+.person b{display:block;font-weight:500;font-size:16px}
+.person small{display:block;font-size:13.5px;color:#5E5896}
+.person .acts{display:flex;gap:6px;flex:none}
+.person a{display:inline-grid;place-items:center;min-width:44px;height:36px;padding:0 10px;border-radius:14px 17px 13px 16px;background:var(--paper);box-shadow:inset 0 0 0 1px rgba(125,118,184,.45);font-size:13px;text-decoration:none;color:var(--ink)}
+.person a.wa{background:#DCEBD8;box-shadow:inset 0 0 0 1px rgba(110,150,105,.5)}
+.dress{display:block;margin-top:8px;font-size:14.5px;font-style:italic;color:#5E5896}
+html[lang=gu] .dress,html[lang=hi] .dress{font-style:normal}
+
+/* ---------- language: on the curtain, and a small switch that follows you down ---------- */
+.clang{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 6%);text-align:center;pointer-events:auto;transition:opacity .6s ease}
+.clang p{display:inline-block;font-family:var(--head);font-size:11px;letter-spacing:.22em;text-transform:uppercase;background:rgba(250,246,238,.86);padding:5px 10px 4px;border-radius:10px;margin-bottom:8px}
+.clang .row{display:flex;gap:8px;justify-content:center}
+.clang button{min-width:86px;padding:10px 12px 9px;background:rgba(250,246,238,.94);border-radius:12px 15px 11px 14px;box-shadow:0 2px 8px rgba(62,58,79,.18),inset 0 0 0 1px rgba(125,118,184,.45);font-size:16px;line-height:1.1}
+.clang button[lang=gu]{font-family:"Baloo Bhai 2",sans-serif}.clang button[lang=hi]{font-family:"Baloo 2",sans-serif}.clang button[lang=en]{font-family:"Jost",sans-serif}
+.clang button[aria-pressed=true]{background:var(--blush);box-shadow:0 2px 8px rgba(62,58,79,.2),inset 0 0 0 1.5px var(--rose)}
+.opened .clang{opacity:0;pointer-events:none}
+.langbar{position:absolute;top:calc(env(safe-area-inset-top) + 10px);right:10px;z-index:6;display:flex;padding:3px;gap:2px;background:rgba(250,246,238,.94);border-radius:14px 16px 13px 15px;box-shadow:0 2px 10px rgba(62,58,79,.16),inset 0 0 0 1px rgba(125,118,184,.35);opacity:0;pointer-events:none;transition:opacity .5s ease}
+.langbar button{min-width:38px;height:32px;padding:0 8px;border-radius:11px;font-size:15px}
+.langbar button[lang=gu]{font-family:"Baloo Bhai 2",sans-serif}.langbar button[lang=hi]{font-family:"Baloo 2",sans-serif}.langbar button[lang=en]{font-family:"Jost",sans-serif}
+.langbar button[aria-pressed=true]{background:var(--blush)}
+.opened body:not(.hero-on) .langbar,html.opened body:not(.hero-on) .langbar{opacity:1;pointer-events:auto}
+html:not(.js) .bloom{opacity:1}
 html:not(.js) .scene .bg{filter:none;transform:none}
 @media (prefers-reduced-motion:reduce){
-  .strip,.scene .bg,.late,.rv{transition-duration:.01s !important;transition-delay:0s !important}
+  .strip,.scene .bg,.late{transition-duration:.01s !important;transition-delay:0s !important}
+  .rv{animation:none !important}
   .opened .bloom{animation:fade .6s both}
   .thanks.on{animation:fade .6s both}
   .glint,.butterfly,.tie .tassel,.stroll i,.tap{animation:none !important}
@@ -217,6 +260,7 @@ html:not(.js) .scene .bg{filter:none;transform:none}
         <img class="bg" src="images/garden-fountain.jpg" alt="A watercolour garden with a three-tier stone fountain, lavender, peonies and wisteria">
       </div>
       <div class="sky">
+        <svg class="wash plate bloom" style="--d:.9s" data-wash="#FAF6EE,.96,9,s" aria-hidden="true"></svg>
         <h2 class="names bloom" style="--d:1.1s"><span class="n" data-k="bride"></span><span class="amp">&amp;</span><span class="n" data-k="groom"></span></h2>
         <p class="local bloom" style="--d:1.45s" data-t="localNames"></p>
         <p class="kicker bloom" style="--d:1.6s" data-t="kicker"></p>
@@ -257,6 +301,10 @@ html:not(.js) .scene .bg{filter:none;transform:none}
           </svg>
           <span class="tap" data-t="tap"></span>
         </button>
+        <div class="clang" role="group" aria-label="Language">
+          <p>ભાષા · भाषा · Language</p>
+          <div class="row" id="clang"></div>
+        </div>
       </div>
     </section>
 
@@ -272,7 +320,28 @@ html:not(.js) .scene .bg{filter:none;transform:none}
       </div>
     </section>
 
-    <!-- 2–5 · events, filled from DATA -->
+    <!-- 2 · the families -->
+    <section class="stop paper" data-stop="2" aria-labelledby="h-fam">
+      <div class="inner">
+        <p class="spot rv" data-t="spotFam"></p>
+        <h2 class="ev rv" id="h-fam" data-t="famTitle" style="margin-top:6px"></h2>
+        <div class="fam rv"><svg class="wash" data-wash="#F1CFCB,.4,25" aria-hidden="true"></svg>
+          <div class="who" data-k="bride"></div>
+          <span class="rel" data-t="relBride"></span><span class="nm2" data-t="brideParents"></span>
+          <div class="gp"><span class="rel" data-t="relBrideGP"></span><span class="nm2" data-t="brideGP"></span></div>
+          <p class="amp2" aria-hidden="true">&amp;</p>
+          <div class="who" data-k="groom"></div>
+          <span class="rel" data-t="relGroom"></span><span class="nm2" data-t="groomParents"></span>
+          <div class="gp"><span class="rel" data-t="relGroomGP"></span><span class="nm2" data-t="groomGP"></span></div>
+        </div>
+        <div class="contact rv"><svg class="wash" data-wash="#BFDCE0,.45,29" aria-hidden="true"></svg>
+          <h3 data-t="askTitle"></h3>
+          <div id="people"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- events, filled from DATA -->
     <div id="events" style="display:contents"></div>
 
     <!-- 6 · the wish -->
@@ -311,6 +380,8 @@ html:not(.js) .scene .bg{filter:none;transform:none}
     </section>
   </div>
 
+  <div class="langbar" role="group" aria-label="Language" id="langbar"></div>
+
   <svg class="butterfly" id="butterfly" viewBox="0 0 30 24" aria-hidden="true">
     <g class="w"><path d="M15 12 C 9 0, 0 2, 2 9 C 3 13, 9 14, 15 12z" fill="#B7B3E0" opacity=".85"/><path d="M15 12 C 8 14, 3 20, 7 22 C 11 23, 14 17, 15 12z" fill="#F1CFCB" opacity=".9"/>
     <path d="M15 12 C 21 0, 30 2, 28 9 C 27 13, 21 14, 15 12z" fill="#B7B3E0" opacity=".85"/><path d="M15 12 C 22 14, 27 20, 23 22 C 19 23, 16 17, 15 12z" fill="#F1CFCB" opacity=".9"/></g>
@@ -331,23 +402,28 @@ html:not(.js) .scene .bg{filter:none;transform:none}
 const DATA = {
   bride: "Ishita", groom: "Kabir",
   mapsBase: "https://www.google.com/maps/search/?api=1&query=",
+  /* people to call: number with country code, digits only */
+  contacts: [
+    { phone: "919876501234", en:{ name:"Ronak Parikh", role:"Bride's brother" }, gu:{ name:"રોનક પરીખ", role:"કન્યાના ભાઈ" }, hi:{ name:"रौनक पारिख", role:"वधू के भाई" } },
+    { phone: "919876505678", en:{ name:"Megha Kothari", role:"Groom's sister" }, gu:{ name:"મેઘા કોઠારી", role:"વરની બહેન" }, hi:{ name:"मेघा कोठारी", role:"वर की बहन" } }
+  ],
   events: [
     { img: "images/v-wisteria.jpg", map: "Bodakdev, Ahmedabad",
-      en:{ spot:"Wisteria walk", name:"Mehendi", line:"Henna, chai and a lot of giggling under the wisteria.", day:"Saturday, 20 February", time:"3:00 PM", venue:"The Courtyard Lawns, Bodakdev" },
-      gu:{ spot:"વિસ્ટેરિયાની કેડી", name:"મહેંદી", line:"વિસ્ટેરિયા નીચે મહેંદી, ચા અને ખૂબ બધી વાતો.", day:"શનિવાર, ૨૦ ફેબ્રુઆરી", time:"બપોરે ૩:૦૦", venue:"ધ કોર્ટયાર્ડ લૉન્સ, બોડકદેવ" },
-      hi:{ spot:"विस्टेरिया की पगडंडी", name:"मेहंदी", line:"विस्टेरिया तले मेहंदी, चाय और ढेर सारी बातें।", day:"शनिवार, २० फ़रवरी", time:"दोपहर ३:००", venue:"द कोर्टयार्ड लॉन्स, बोडकदेव" } },
+      en:{ spot:"Wisteria walk", name:"Mehendi", line:"Henna, chai and a lot of giggling under the wisteria.", day:"Saturday, 20 February", time:"3:00 PM", venue:"The Courtyard Lawns, Bodakdev", dress:"Dress: florals and pastels" },
+      gu:{ spot:"વિસ્ટેરિયાની કેડી", name:"મહેંદી", line:"વિસ્ટેરિયા નીચે મહેંદી, ચા અને ખૂબ બધી વાતો.", day:"શનિવાર, ૨૦ ફેબ્રુઆરી", time:"બપોરે ૩:૦૦", venue:"ધ કોર્ટયાર્ડ લૉન્સ, બોડકદેવ", dress:"પોશાક: ફૂલોની ભાત, આછા રંગો" },
+      hi:{ spot:"विस्टेरिया की पगडंडी", name:"मेहंदी", line:"विस्टेरिया तले मेहंदी, चाय और ढेर सारी बातें।", day:"शनिवार, २० फ़रवरी", time:"दोपहर ३:००", venue:"द कोर्टयार्ड लॉन्स, बोडकदेव", dress:"पोशाक: फूलों वाले, हल्के रंग" } },
     { img: "images/v-peony.jpg", map: "Sindhu Bhavan Road, Ahmedabad",
-      en:{ spot:"The peony beds", name:"Sangeet", line:"Dance first, dinner after. Bring your best steps.", day:"Saturday, 20 February", time:"7:30 PM", venue:"Rosewood Garden, Sindhu Bhavan Road" },
-      gu:{ spot:"પીઓનીના ક્યારા", name:"સંગીત સંધ્યા", line:"પહેલાં નાચ-ગાન, પછી જમણ. આપના શ્રેષ્ઠ સ્ટેપ્સ લઈને આવજો.", day:"શનિવાર, ૨૦ ફેબ્રુઆરી", time:"સાંજે ૭:૩૦", venue:"રોઝવુડ ગાર્ડન, સિંધુ ભવન રોડ" },
-      hi:{ spot:"पियोनी की क्यारियाँ", name:"संगीत संध्या", line:"पहले नाच-गाना, फिर खाना। अपने सबसे अच्छे स्टेप्स लेकर आइए।", day:"शनिवार, २० फ़रवरी", time:"शाम ७:३०", venue:"रोज़वुड गार्डन, सिंधु भवन रोड" } },
+      en:{ spot:"The peony beds", name:"Sangeet", line:"Dance first, dinner after. Bring your best steps.", day:"Saturday, 20 February", time:"7:30 PM", venue:"Rosewood Garden, Sindhu Bhavan Road", dress:"Dress: anything that sparkles" },
+      gu:{ spot:"પીઓનીના ક્યારા", name:"સંગીત સંધ્યા", line:"પહેલાં નાચ-ગાન, પછી જમણ. આપના શ્રેષ્ઠ સ્ટેપ્સ લઈને આવજો.", day:"શનિવાર, ૨૦ ફેબ્રુઆરી", time:"સાંજે ૭:૩૦", venue:"રોઝવુડ ગાર્ડન, સિંધુ ભવન રોડ", dress:"પોશાક: ચમકદાર કંઈ પણ" },
+      hi:{ spot:"पियोनी की क्यारियाँ", name:"संगीत संध्या", line:"पहले नाच-गाना, फिर खाना। अपने सबसे अच्छे स्टेप्स लेकर आइए।", day:"शनिवार, २० फ़रवरी", time:"शाम ७:३०", venue:"रोज़वुड गार्डन, सिंधु भवन रोड", dress:"पोशाक: कुछ भी चमकीला" } },
     { img: "images/v-lavender.jpg", map: "Shilaj, Ahmedabad",
-      en:{ spot:"Lavender rows", name:"The Wedding", line:"Baraat at 9:30 AM. The pheras follow at the muhurat.", day:"Sunday, 21 February", time:"Muhurat 10:45 AM", venue:"Kothari Farm, Shilaj" },
-      gu:{ spot:"લવેન્ડરની હાર", name:"શુભ લગ્ન", line:"જાન સવારે ૯:૩૦ વાગ્યે. શુભ મુહૂર્તે ફેરા.", day:"રવિવાર, ૨૧ ફેબ્રુઆરી", time:"મુહૂર્ત સવારે ૧૦:૪૫", venue:"કોઠારી ફાર્મ, શીલજ" },
-      hi:{ spot:"लैवेंडर की कतारें", name:"शुभ विवाह", line:"बारात सुबह ९:३० बजे। शुभ मुहूर्त में फेरे।", day:"रविवार, २१ फ़रवरी", time:"मुहूर्त सुबह १०:४५", venue:"कोठारी फ़ार्म, शीलज" } },
+      en:{ spot:"Lavender rows", name:"The Wedding", line:"Baraat at 9:30 AM. The pheras follow at the muhurat.", day:"Sunday, 21 February", time:"Muhurat 10:45 AM", venue:"Kothari Farm, Shilaj", dress:"Dress: traditional, in soft colours" },
+      gu:{ spot:"લવેન્ડરની હાર", name:"શુભ લગ્ન", line:"જાન સવારે ૯:૩૦ વાગ્યે. શુભ મુહૂર્તે ફેરા.", day:"રવિવાર, ૨૧ ફેબ્રુઆરી", time:"મુહૂર્ત સવારે ૧૦:૪૫", venue:"કોઠારી ફાર્મ, શીલજ", dress:"પોશાક: પરંપરાગત, આછા રંગોમાં" },
+      hi:{ spot:"लैवेंडर की कतारें", name:"शुभ विवाह", line:"बारात सुबह ९:३० बजे। शुभ मुहूर्त में फेरे।", day:"रविवार, २१ फ़रवरी", time:"मुहूर्त सुबह १०:४५", venue:"कोठारी फ़ार्म, शीलज", dress:"पोशाक: पारंपरिक, हल्के रंगों में" } },
     { img: "images/v-hydrangea.jpg", map: "Science City Road, Ahmedabad",
-      en:{ spot:"Hydrangea terrace", name:"Reception", line:"An evening of lanterns, music and dinner on the terrace.", day:"Sunday, 21 February", time:"7:30 PM", venue:"The Terrace Garden, Science City Road" },
-      gu:{ spot:"હાઇડ્રેન્જિયાની અગાસી", name:"સ્વાગત સમારંભ", line:"ફાનસના અજવાળે સંગીત અને ભોજન સાથેની સાંજ.", day:"રવિવાર, ૨૧ ફેબ્રુઆરી", time:"સાંજે ૭:૩૦", venue:"ધ ટેરેસ ગાર્ડન, સાયન્સ સિટી રોડ" },
-      hi:{ spot:"हाइड्रेंजिया की छत", name:"स्वागत समारोह", line:"लालटेन की रोशनी में संगीत और भोजन की एक शाम।", day:"रविवार, २१ फ़रवरी", time:"शाम ७:३०", venue:"द टैरेस गार्डन, साइंस सिटी रोड" } }
+      en:{ spot:"Hydrangea terrace", name:"Reception", line:"An evening of lanterns, music and dinner on the terrace.", day:"Sunday, 21 February", time:"7:30 PM", venue:"The Terrace Garden, Science City Road", dress:"Dress: evening formal" },
+      gu:{ spot:"હાઇડ્રેન્જિયાની અગાસી", name:"સ્વાગત સમારંભ", line:"ફાનસના અજવાળે સંગીત અને ભોજન સાથેની સાંજ.", day:"રવિવાર, ૨૧ ફેબ્રુઆરી", time:"સાંજે ૭:૩૦", venue:"ધ ટેરેસ ગાર્ડન, સાયન્સ સિટી રોડ", dress:"પોશાક: સાંજનો ફોર્મલ" },
+      hi:{ spot:"हाइड्रेंजिया की छत", name:"स्वागत समारोह", line:"लालटेन की रोशनी में संगीत और भोजन की एक शाम।", day:"रविवार, २१ फ़रवरी", time:"शाम ७:३०", venue:"द टैरेस गार्डन, साइंस सिटी रोड", dress:"पोशाक: शाम का फ़ॉर्मल" } }
   ],
   text: {
     en:{ kicker:"are getting married", localNames:"", when:"20 & 21 February 2027", city:"Ahmedabad",
@@ -357,7 +433,13 @@ const DATA = {
       spotWish:"Back at the fountain", wishTitle:"Toss a coin in the fountain", wishHint:"Tap the water and make a wish for us",
       thanks:"Your wish is safe with us. Thank you.", withLove:"With love",
       sender1:"Hetal & Nirav Parikh", sender2:"Rupal & Sanjay Kothari", bye:"See you in the garden",
-      maps:"Open in Maps", stops:["The fountain","The bench","Mehendi","Sangeet","The Wedding","Reception","Make a wish"] },
+      spotFam:"Under the old neem", famTitle:"Our families",
+      relBride:"Daughter of", brideParents:"Smt. Hetal & Shri Nirav Parikh",
+      relBrideGP:"Granddaughter of", brideGP:"Late Shri Mahendra & Smt. Sarla Parikh",
+      relGroom:"Son of", groomParents:"Smt. Rupal & Shri Sanjay Kothari",
+      relGroomGP:"Grandson of", groomGP:"Shri Ramesh & Smt. Kusum Kothari",
+      askTitle:"For anything at all, call", call:"Call", wa:"WhatsApp",
+      maps:"Open in Maps", stops:["The fountain","The bench","Our families","Mehendi","Sangeet","The Wedding","Reception","Make a wish"] },
     gu:{ kicker:"ના શુભ લગ્ન", localNames:"ઇશિતા · કબીર", when:"૨૦ અને ૨૧ ફેબ્રુઆરી ૨૦૨૭", city:"અમદાવાદ",
       inviteIn:"આપને આવકારે છે", tap:"ફૂમતું ખેંચો", stroll:"બગીચામાં ફરીએ",
       spotBench:"બગીચાનો બાંકડો", welcomeTitle:"આવો, થોડું બેસો",
@@ -365,7 +447,13 @@ const DATA = {
       spotWish:"ફરી ફુવારા પાસે", wishTitle:"ફુવારામાં સિક્કો નાખો", wishHint:"પાણી પર ટૅપ કરો અને અમારા માટે કંઈક માગો",
       thanks:"આપની શુભેચ્છા અમે સાચવી રાખીશું. આભાર.", withLove:"સ્નેહાધીન",
       sender1:"હેતલ અને નીરવ પરીખ", sender2:"રૂપલ અને સંજય કોઠારી", bye:"બગીચામાં મળીએ",
-      maps:"નકશામાં જુઓ", stops:["ફુવારો","બાંકડો","મહેંદી","સંગીત સંધ્યા","શુભ લગ્ન","સ્વાગત સમારંભ","શુભેચ્છા"] },
+      spotFam:"લીમડાના છાંયે", famTitle:"અમારો પરિવાર",
+      relBride:"સુપુત્રી", brideParents:"શ્રીમતી હેતલ અને શ્રી નીરવ પરીખ",
+      relBrideGP:"પૌત્રી", brideGP:"સ્વ. શ્રી મહેન્દ્ર અને શ્રીમતી સરલા પરીખ",
+      relGroom:"સુપુત્ર", groomParents:"શ્રીમતી રૂપલ અને શ્રી સંજય કોઠારી",
+      relGroomGP:"પૌત્ર", groomGP:"શ્રી રમેશ અને શ્રીમતી કુસુમ કોઠારી",
+      askTitle:"કંઈ પણ પૂછવું હોય તો ફોન કરો", call:"ફોન", wa:"WhatsApp",
+      maps:"નકશામાં જુઓ", stops:["ફુવારો","બાંકડો","પરિવાર","મહેંદી","સંગીત સંધ્યા","શુભ લગ્ન","સ્વાગત સમારંભ","શુભેચ્છા"] },
     hi:{ kicker:"का शुभ विवाह", localNames:"इशिता · कबीर", when:"२० और २१ फ़रवरी २०२७", city:"अहमदाबाद",
       inviteIn:"आपका स्वागत करते हैं", tap:"फुंदना खींचिए", stroll:"बगीचे में टहलिए",
       spotBench:"बगीचे की बेंच", welcomeTitle:"आइए, ज़रा बैठिए",
@@ -373,7 +461,13 @@ const DATA = {
       spotWish:"फिर फव्वारे के पास", wishTitle:"फव्वारे में सिक्का डालिए", wishHint:"पानी को छुइए और हमारे लिए कुछ माँगिए",
       thanks:"आपकी दुआ हमने सहेज ली है। धन्यवाद।", withLove:"सप्रेम",
       sender1:"हेतल और नीरव पारिख", sender2:"रूपल और संजय कोठारी", bye:"बगीचे में मिलते हैं",
-      maps:"नक्शे में देखें", stops:["फव्वारा","बेंच","मेहंदी","संगीत संध्या","शुभ विवाह","स्वागत समारोह","दुआ"] }
+      spotFam:"नीम की छाँव में", famTitle:"हमारा परिवार",
+      relBride:"सुपुत्री", brideParents:"श्रीमती हेतल एवं श्री नीरव पारिख",
+      relBrideGP:"पौत्री", brideGP:"स्व. श्री महेन्द्र एवं श्रीमती सरला पारिख",
+      relGroom:"सुपुत्र", groomParents:"श्रीमती रूपल एवं श्री संजय कोठारी",
+      relGroomGP:"पौत्र", groomGP:"श्री रमेश एवं श्रीमती कुसुम कोठारी",
+      askTitle:"कुछ भी पूछना हो तो फ़ोन करें", call:"कॉल", wa:"WhatsApp",
+      maps:"नक्शे में देखें", stops:["फव्वारा","बेंच","परिवार","मेहंदी","संगीत संध्या","शुभ विवाह","स्वागत समारोह","दुआ"] }
   }
 };
 /* ============================================================== */
@@ -396,16 +490,16 @@ document.documentElement.style.setProperty("--blob", `url("data:image/svg+xml,${
 
 let washN = 0;
 function paintWash(svg) {
-  const [color, op, seed] = svg.dataset.wash.split(",");
+  const [color, op, seed, smooth] = svg.dataset.wash.split(",");
   const id = "w" + (washN++);
   svg.setAttribute("viewBox", "0 0 200 200");
   svg.setAttribute("preserveAspectRatio", "none");
   svg.innerHTML = `<defs><filter id="${id}" x="-20%" y="-20%" width="140%" height="140%">
       <feTurbulence type="fractalNoise" baseFrequency=".022 .03" numOctaves="3" seed="${seed}" result="n"/>
       <feDisplacementMap in="SourceGraphic" in2="n" scale="22" result="d"/>
-      <feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="${+seed + 3}" result="g"/>
+      ${smooth ? "" : `<feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="${+seed + 3}" result="g"/>
       <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.1 1.25" result="ga"/>
-      <feComposite in="d" in2="ga" operator="in"/></filter></defs>
+      <feComposite in="d" in2="ga" operator="in"/>`}</filter></defs>
     <g filter="url(#${id})" opacity="${op}">
       <rect x="8" y="10" width="184" height="180" rx="40" fill="${color}"/>
       <rect x="8" y="10" width="184" height="180" rx="40" fill="none" stroke="${color}" stroke-width="5" opacity=".9" style="filter:brightness(.88)"/>
@@ -415,14 +509,14 @@ function paintWash(svg) {
 /* ---------- events ---------- */
 function buildEvents() {
   $("#events").innerHTML = DATA.events.map((e, i) => `
-    <section class="stop paper" data-stop="${i + 2}" aria-labelledby="h-ev${i}">
+    <section class="stop paper" data-stop="${i + 3}" aria-labelledby="h-ev${i}">
       <div class="inner">
         <p class="spot rv" data-e="${i}.spot"></p>
         <img class="vig rv" src="${e.img}" alt="" loading="lazy">
         <div class="card rv"><svg class="wash" data-wash="${["#B7B3E0,.36,21", "#F1CFCB,.48,5", "#B7B3E0,.34,13", "#BFDCE0,.5,17"][i % 4]}" aria-hidden="true"></svg>
           <h2 class="ev" id="h-ev${i}" data-e="${i}.name"></h2>
           <p class="line" data-e="${i}.line"></p>
-          <p class="facts"><span class="d" data-e="${i}.day"></span><br><span class="t" data-e="${i}.time"></span><br><span data-e="${i}.venue"></span></p>
+          <p class="facts"><span class="d" data-e="${i}.day"></span><br><span class="t" data-e="${i}.time"></span><br><span data-e="${i}.venue"></span><span class="dress" data-e="${i}.dress"></span></p>
           <a class="map" target="_blank" rel="noopener" href="${DATA.mapsBase + encodeURIComponent(e.map)}">
             <svg class="pin" viewBox="0 0 12 15" aria-hidden="true"><path d="M6 14.5 C 2 9.5, .8 7.2, .8 5.4 a5.2 5.2 0 0 1 10.4 0 c0 1.8-1.2 4.1-5.2 9.1z" fill="#D99AA3" opacity=".8"/><circle cx="6" cy="5.4" r="1.8" fill="#FAF6EE"/></svg>
             <span data-t="maps"></span>
@@ -443,8 +537,17 @@ $$("svg.wash").forEach(paintWash);
 /* ---------- language ---------- */
 const MARK = { gu:"ગુ", hi:"हि", en:"En" };
 const MARK_FULL = { gu:"ગુજરાતી", hi:"हिन्दी", en:"English" };
-$("#markers").innerHTML = LANGS.map((l, i) => `<button class="marker" data-l="${l}" lang="${l}" aria-label="${MARK_FULL[l]}" style="--r:${[-6, 4, -3][i]}deg"><span class="tag">${MARK[l]}</span><span class="stake"></span></button>`).join("");
-$$(".marker").forEach(b => b.addEventListener("click", () => setLang(b.dataset.l)));
+$("#markers").innerHTML = LANGS.map((l, i) => `<button class="marker" data-l="${l}" lang="${l}" style="--r:${[-4, 3, -2][i]}deg"><span class="tag">${MARK_FULL[l]}</span><span class="stake"></span></button>`).join("");
+$("#clang").innerHTML = LANGS.map(l => `<button data-l="${l}" lang="${l}">${MARK_FULL[l]}</button>`).join("");
+$("#langbar").innerHTML = LANGS.map(l => `<button data-l="${l}" lang="${l}" aria-label="${MARK_FULL[l]}">${MARK[l]}</button>`).join("");
+$$("button[data-l]").forEach(b => b.addEventListener("click", e => { e.stopPropagation(); setLang(b.dataset.l); }));
+
+function buildPeople() {
+  const T = DATA.text[lang];
+  $("#people").innerHTML = DATA.contacts.map(c => `
+    <div class="person"><span><b>${esc(c[lang].name)}</b><small>${esc(c[lang].role)}</small></span>
+      <span class="acts"><a href="tel:+${c.phone}">${esc(T.call)}</a><a class="wa" href="https://wa.me/${c.phone}" target="_blank" rel="noopener">${esc(T.wa)}</a></span></div>`).join("");
+}
 
 function setLang(l) {
   lang = l;
@@ -454,7 +557,8 @@ function setLang(l) {
   $$("[data-t]").forEach(el => { el.textContent = T[el.dataset.t] ?? ""; });
   $$("[data-k]").forEach(el => { el.textContent = DATA[el.dataset.k]; });
   $$("[data-e]").forEach(el => { const [i, k] = el.dataset.e.split("."); el.textContent = DATA.events[i][l][k]; });
-  $$(".marker").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === l));
+  $$("button[data-l]").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === l));
+  buildPeople();
   $(".local").style.display = T.localNames ? "" : "none";
   $(".thanks").classList.remove("on");
   $("#thanks").innerHTML = `<span id="wishHint" style="font-style:normal;font-family:var(--head);font-size:${l === "en" ? 12 : 15}px;letter-spacing:${l === "en" ? ".22em" : "0"};text-transform:uppercase">${esc(T.wishHint)}</span>`;
@@ -594,10 +698,7 @@ function toss(e) {
 /* ---------- start ---------- */
 setLang(lang);
 markStop(0);
-const io = new IntersectionObserver(es => es.forEach(e => {
-  if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-}), { root: walk, threshold: .15, rootMargin: "0px 0px -10% 0px" });
-stops.forEach(s => $$(".rv", s).forEach((el, k) => { el.style.setProperty("--rd", (k * .12).toFixed(2) + "s"); io.observe(el); }));
+
 
 if (Q.has("og")) { root.classList.add("og"); openCurtain(true); }
 else if (Q.has("open") || REDUCED) { openCurtain(true); }
